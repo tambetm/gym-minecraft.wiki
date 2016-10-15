@@ -2,11 +2,11 @@
 
 These are parameters to `env.configure()` method:
 
-## Technical parameters
+## Technical
 
 * **start_minecraft = None** - if True, start Minecraft process automatically. Default False.
 * **client_pool = None** - list of Minecraft instances to connect to. The arguments should be list of tuples in form [('127.0.0.1', 10000), ('127.0.0.1', 10001)]. The agent tries all addresses in sequence and uses first free instance. Default is empty, which means [('127.0.0.1', 10000)].
-* **max_retries = 3** - how many times to retry initialization of mission (in `env.reset()`) before giving up. Default 3.
+* **max_retries = 3** - how many times to retry initialization of mission (in `env.reset()`) before giving up. Default is 3.
 * **step_sleep = 0** - how long to sleep between making action and waiting for observation. Default value 0 seems sensible. NB! `gym-minecraft` always waits for at least one Minecraft tick to occur and ignores video frames sent in meantime.
 
 ## Observations
@@ -25,7 +25,7 @@ These are parameters to `env.configure()` method:
 * **allowDiscreteMovement = None** - if True, then allow all discrete movement commands. If list, then allow particular commands listed in this list.
 * **allowAbsoluteMovement = None** - if True, then allow all absolute movement commands. If list, then allow particular commands listed in this list. Not supported yet.
 
-By default all actions from XML file are allowed. If any of the above configuration options is used, then XML settings are discarded and chosen commands are allowed.
+By default all actions from XML file are allowed. If any of the above configuration options is used, then XML settings are discarded and only chosen commands are allowed.
 
 ## Recording
 
@@ -36,3 +36,8 @@ These mirror `MissionRecordSpec` methods, see [their documentation](http://micro
 * **recordRewards = None**
 * **recordCommands = None**
 * **recordMP4 = None**
+
+## Other
+
+* **gameMode = None** - either `survival` (default), `spectator` or `creative`. Haven't found much use for these yet.
+* **forceWorldReset = None** - create a new random world at each `env.reset()`. Only meaningful for some worlds, i.e. MinecraftDefaultFlat1-v0, MinecraftTrickyArena1-v0, etc.
