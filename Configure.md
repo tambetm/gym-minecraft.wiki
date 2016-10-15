@@ -1,0 +1,22 @@
+# Configuration options
+
+These are parameters to `env.configure()` method:
+
+## Technical parameters
+
+* **start_minecraft = None** - if True, start Minecraft process automatically. Default False.
+* **client_pool = None** - list of Minecraft instances to connect to. The arguments should be list of tuples in form [('127.0.0.1', 10000), ('127.0.0.1', 10001)]. The agent tries all addresses in sequence and uses first free instance. Default is empty, which means [('127.0.0.1', 10000)].
+* **max_retries = 3** - how many times to retry initialization of mission (in `env.reset()`) before giving up. Default 3.
+* **step_sleep = 0** - how long to sleep between making action and waiting for observation. Default value 0 seems sensible. NB! `gym-minecraft` always waits for at least one Minecraft tick to occur and ignores video frames sent in meantime.
+
+## Observations
+* **videoResolution = None** - resolution for video frames as tuple (width, height). Default is to use video resolution from XML.
+* **videoWithDepth = None** - if True, then use video with depth component. Default is to use settings from XML.
+* **observeRecentCommands = None** - if True, then recent commands are included in `info` part of observation.
+* **observeHotBar = None** - if True, then hotbar state is included in `info` part of observation.
+* **observeFullInventory = None** - if True, then inventory state is included in `info` part of observation.
+* **observeGrid = None** - include agent surroundings as grid in `info` part of observation. The value should be tuple of (x1, y1, z1, x2, y2, z2), where the curresponding elements are shifts from agent's current location. The corresponding element in `info` is named "grid".
+* **observeDistance = None** - include distance to particular point in `info` part of observation. The value should be (x, y, z), i.e. the coordinates of destination. The corresponding element in `info` is named "dist".
+* **observeChat = None** - if True, then chat messages are included in `info` part of observation.
+
+## Actions
