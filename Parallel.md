@@ -1,14 +1,12 @@
 # Running permanent Minecraft process in background
 
-Firstly you have to figure out the folder where `minecraft_py` installed Malmo. This is printed out when you launch the environment with at least INFO logging level. 
+Firstly you have to figure out the folder where `minecraft_py` installed Malmo. This is printed out when you launch the environment with at least INFO level logging. Launch the same command in other window.
 
 ```
-[2016-10-15 15:53:19,692] Starting Minecraft process: /home/tambet/code/minecraft-py/minecraft_py/Malmo/Minecraft/launchClient.sh -port 10000
+/home/tambet/code/minecraft-py/minecraft_py/Malmo/Minecraft/launchClient.sh
 ```
 
-Then you just have to run the same command in other window.
-
-In your agent code skip the `start_minecraft=True` and it will connect to existing Minecraft instance.
+In your agent code skip the `start_minecraft=True` and it will connect to an existing Minecraft instance.
 
 ```
 import gym
@@ -25,3 +23,5 @@ while not done:
 
 env.close()
 ```
+
+You can run the code several times and it will start without any startup delays.
