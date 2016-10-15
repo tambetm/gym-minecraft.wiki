@@ -20,3 +20,19 @@ These are parameters to `env.configure()` method:
 * **observeChat = None** - if True, then chat messages are included in `info` part of observation.
 
 ## Actions
+
+* **allowContinuousMovement = None** - if True, then allow all continuous movement commands. If list, then allow particular commands listed in this list.
+* **allowDiscreteMovement = None** - if True, then allow all discrete movement commands. If list, then allow particular commands listed in this list.
+* **allowAbsoluteMovement = None** - if True, then allow all absolute movement commands. If list, then allow particular commands listed in this list. Not supported yet.
+
+By default all actions from XML file are allowed. If any of the above configuration options is used, then XML settings are discarded and chosen commands are allowed.
+
+## Recording
+
+These mirror `MissionRecordSpec` methods, see [their documentation](http://microsoft.github.io/malmo/0.17.0/Documentation/structmalmo_1_1_mission_record_spec.html).
+
+* **recordDestination = None**
+* **recordObservations = None**
+* **recordRewards = None**
+* **recordCommands = None**
+* **recordMP4 = None**
