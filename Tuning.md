@@ -1,5 +1,3 @@
-# Tuning the speed
-
 Following optimizations help to run the training process faster: 
 
 1. Turn up the framerate: in Minecraft go to `Options...`, `Video Settings...` and set `Max Framerate: Unlimited`.
