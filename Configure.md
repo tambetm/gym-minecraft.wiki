@@ -1,6 +1,6 @@
 # Configuration options
 
-These are parameters to `env.configure()` method:
+These are parameters to `env.configure()` method. While it is possible to call `env.configure()` several times, giving only one parameter each time, it is safer to include all parameters in one call.
 
 ## Technical
 
@@ -40,4 +40,4 @@ These mirror `MissionRecordSpec` methods, see [their documentation](http://micro
 ## Other
 
 * **gameMode = None** - either `survival` (default), `spectator` or `creative`. Haven't found much use for these yet.
-* **forceWorldReset = None** - create a new random world at each `env.reset()`. Only meaningful for some worlds, i.e. MinecraftDefaultFlat1-v0, MinecraftTrickyArena1-v0, etc.
+* **forceWorldReset = None** - if True, then create a new random world at each `env.reset()`. Only meaningful for some worlds, i.e. MinecraftDefaultFlat1-v0, MinecraftTrickyArena1-v0, etc.
