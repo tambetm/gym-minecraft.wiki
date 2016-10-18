@@ -6,7 +6,7 @@ docker pull quay.io/tambet/malmo:0.17
 ```
  or build it yourself by executing in `docker` folder
  ```
-docker build .
+docker build -t quay.io/tambet/malmo:0.17 .
 ```
 
 2. Run docker container with 
