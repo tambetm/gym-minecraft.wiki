@@ -6,8 +6,14 @@ These are parameters to `env.configure()` method. While it is possible to call `
 
 * **start_minecraft = None** - if True, start Minecraft process automatically. Default False.
 * **client_pool = None** - list of Minecraft instances to connect to. The arguments should be list of tuples in form [('127.0.0.1', 10000), ('127.0.0.1', 10001)]. The agent tries all addresses in sequence and uses first free instance. Default is empty, which means [('127.0.0.1', 10000)].
-* **max_retries = 3** - how many times to retry initialization of mission (in `env.reset()`) before giving up. Default is 3.
-* **step_sleep = 0** - how long to sleep between making action and waiting for observation. Default value 0 seems sensible. NB! `gym-minecraft` always waits for at least one Minecraft tick to occur and ignores video frames sent in meantime.
+* **max_retries = 90** - how many times to retry initialization of mission (in `env.reset()`) before giving up. Default is 90.
+* **retry_sleep = 10** - how many seconds to sleep before trying mission initialization again during reset. Default is 10.
+* **step_sleep = 0.001** - how long to sleep between making action and waiting for observation. Default value 0.001 means that new observation is checked max 1000 times in second. That seemed acceptable with 5ms ticks (200 ticks per second). Using `step_sleep = 0` might reduce number of lost observations a tiny amount, but at the cost of substantially higher CPU usage. NB! `gym-minecraft` always waits for at least one Minecraft tick to occur and ignores video frames sent in meantime.
+* **skip_steps = 0** - how many observations to skip. For example to process every 4th observation set `skip_steps = 3`.
+* **mission_file = None** - option to sneak in custom mission file instead of one of the predetermined worlds.
+* **mission_spec = None** - the same as previous, only `MissionSpec` object should be passed.
+* **continuous_discrete = False** - convert continuous action space to discrete, i.e. when allowed continuous actions are 'move' and 'turn', then discrete action space contains 4 actions: `move -1`, `move 1`, `turn -1`, `turn 1`.
+* **add_noop_command = None** - add also no-operation discrete action, that is currently fixed to `move 0\nturn 0`.
 
 ## Observations
 * **videoResolution = None** - resolution for video frames as tuple (width, height). Default is to use video resolution from XML.
