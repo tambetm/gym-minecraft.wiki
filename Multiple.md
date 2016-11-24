@@ -15,3 +15,5 @@ env.configure(client_pool=[("localhost", 10000), ("localhost", 10001)])
 ```
 
 Malmo will automatically use the first free Minecraft instance from the list.
+
+Actually this is rather inefficient way of pooling Minecraft instances, because each agent starts trying from the first in list. It is therefore suggested to have dedicated Minecraft instance for each agent and use just one address in the list.
