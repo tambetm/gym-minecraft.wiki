@@ -13,7 +13,7 @@ docker build -t quay.io/tambet/malmo:0.18 .
  ```
 docker run --net=host quay.io/tambet/malmo:0.18
 ```
- The docker image exposes port 10000, but mapping it to local port is not enough, because Malmo also wants to connect back to the client. Therefore it is easiest to start the container in host networking mode as above, which means you can just connect to port 10000 on localhost.
+ The docker image exposes port 10000, but mapping it to local port is not enough, because Malmo also wants to connect back to the agent. Therefore it is easiest to start the container in host networking mode as above, which means you can just connect to port 10000 on localhost.
 
 3. For your agent you still need to include `MalmoPython.so` in your `PYTHONPATH`. Also you might need some of the prerequisite libraries, i.e. libxerces (`sudo apt-get install libxerces-c3.1` in Ubuntu).
 
